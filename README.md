@@ -59,6 +59,7 @@ server/
   seed.js             sample data
   lib/access.js       who can see which leads
   lib/digest.js       daily lead summary
+  lib/ist.js          start and end of a day in IST
   lib/mailer.js       email sending
   migrations/         SQL migrations, applied in name order
 web/src/              React app
@@ -71,7 +72,7 @@ Add a new numbered file to `server/migrations/`. The runner records each applied
 
 ## Production
 
-- The API runs on AWS Lambda in the Mumbai region (ap-south-1), so the server clock is in IST.
+- The API runs on AWS Lambda in the Mumbai region (ap-south-1). Lambda's clock is UTC in every region, so code that means an IST day must say so (see `server/lib/ist.js`).
 - Lambda runs several copies of the API at the same time and routes each request to any of them. Copies that sit idle are frozen and later shut down.
 - The database is a hosted SQLite service. Every query is a network round trip of about 10 ms.
 - A scheduler calls `POST /api/internal/digest` every day at 9:00 AM IST.
